@@ -1,5 +1,6 @@
 import React from 'react';
-import { Shield, Key, Globe, Server, Lock, FileText, CheckCircle } from 'lucide-react';
+import { Key, Globe, FileText, CheckCircle } from 'lucide-react';
+import { selectPlan } from '../constants';
 
 const Enterprise: React.FC = () => {
   const enterpriseFeatures = [
@@ -62,9 +63,9 @@ const Enterprise: React.FC = () => {
             <h3 className="text-2xl font-bold text-white mb-2">Need a custom deployment?</h3>
             <p className="text-slate-400">We offer on-premise installation and dedicated support for enterprise clients.</p>
           </div>
-          <button className="bg-white text-slate-900 hover:bg-slate-100 px-8 py-3 rounded-lg font-bold transition-colors whitespace-nowrap">
+          <a href="#contact" onClick={() => selectPlan('Enterprise')} className="bg-white text-slate-900 hover:bg-slate-100 px-8 py-3 rounded-lg font-bold transition-colors whitespace-nowrap">
             Contact Sales
-          </button>
+          </a>
         </div>
       </div>
     </section>

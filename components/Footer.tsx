@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Shield, Github, Twitter, Linkedin, X } from 'lucide-react';
+import { Shield, Github, Linkedin, X } from 'lucide-react';
+import { LINKS } from '../constants';
 
 const Footer: React.FC = () => {
   const [showPrivacy, setShowPrivacy] = useState(false);
@@ -37,19 +38,19 @@ const Footer: React.FC = () => {
             <h4 className="text-white font-semibold mb-4">Product</h4>
             <ul className="space-y-2 text-sm text-slate-500">
               <li><a href="#features" className="hover:text-indigo-400 transition-colors">Features</a></li>
-              <li><a href="#enterprise" className="hover:text-indigo-400 transition-colors">Integrations</a></li>
+              <li><a href="#enterprise" className="hover:text-indigo-400 transition-colors">Enterprise</a></li>
               <li><a href="#pricing" className="hover:text-indigo-400 transition-colors">Pricing</a></li>
-              <li><a href="#" className="hover:text-indigo-400 transition-colors">Changelog</a></li>
+              <li><a href={LINKS.releases} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">Changelog</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-white font-semibold mb-4">Resources</h4>
             <ul className="space-y-2 text-sm text-slate-500">
-              <li><a href="#" className="hover:text-indigo-400 transition-colors">Documentation</a></li>
-              <li><a href="#" className="hover:text-indigo-400 transition-colors">API Reference</a></li>
-              <li><a href="#" className="hover:text-indigo-400 transition-colors">Community</a></li>
-              <li><a href="#" className="hover:text-indigo-400 transition-colors">Blog</a></li>
+              <li><a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">Documentation</a></li>
+              <li><a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">Source code</a></li>
+              <li><a href={LINKS.discussions} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">Community</a></li>
+              <li><a href={LINKS.license} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">License (AGPL-3.0)</a></li>
             </ul>
           </div>
 
@@ -60,13 +61,13 @@ const Footer: React.FC = () => {
               <li><button onClick={() => setShowPrivacy(true)} className="hover:text-indigo-400 transition-colors">Privacy Policy</button></li>
               <li><a href="#contact" className="hover:text-indigo-400 transition-colors">Contact</a></li>
               <li className="flex gap-4 mt-4">
-                <a href="https://github.com/securestor/securestor" target="_blank" rel="noopener noreferrer">
+                <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <Github className="h-5 w-5 hover:text-white transition-colors cursor-pointer" />
                 </a>
-                <a href="https://x.com/securestor_io" target="_blank" rel="noopener noreferrer">
+                <a href="https://x.com/securestor_io" target="_blank" rel="noopener noreferrer" aria-label="X">
                   <X className="h-5 w-5 hover:text-white transition-colors cursor-pointer" />
                 </a>
-                <a href="https://www.linkedin.com/company/securestor/about/?viewAsMember=true" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.linkedin.com/company/securestor/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <Linkedin className="h-5 w-5 hover:text-white transition-colors cursor-pointer" />
                 </a>
               </li>
@@ -102,7 +103,8 @@ const Footer: React.FC = () => {
             <>
               <p><strong>1. Acceptance</strong><br/>By using SecureStor, you agree to these terms.</p>
               <p><strong>2. Usage</strong><br/>You may not use SecureStor to host illegal content or malware. We reserve the right to terminate accounts that violate this policy.</p>
-              <p><strong>3. Liability</strong><br/>SecureStor is provided "as is". We are not liable for data loss, though we take every precaution to prevent it.</p>
+              <p><strong>3. Licensing</strong><br/>The Community edition is licensed under the GNU AGPL-3.0. Team and Enterprise subscriptions are governed by a separate commercial license agreement.</p>
+              <p><strong>4. Liability</strong><br/>SecureStor is provided "as is". We are not liable for data loss, though we take every precaution to prevent it.</p>
             </>
           }
         />

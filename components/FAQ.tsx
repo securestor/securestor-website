@@ -3,12 +3,28 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const FAQS = [
   {
+    question: "Is SecureStor really free?",
+    answer: "Yes. The Community edition is open source under AGPL-3.0 and free forever, with unlimited users, all package formats, vulnerability scanning and SBOM generation. You can self-host it on Docker or Kubernetes today."
+  },
+  {
+    question: "What do the paid plans add?",
+    answer: "Team adds a commercial license, policy gates that block vulnerable or non-compliant artifacts, SAML SSO, audit log export and guaranteed support. Enterprise adds high availability, multi-region replication, air-gapped deployment, compliance reporting and a 24/7 SLA."
+  },
+  {
+    question: "Do I need a commercial license because of the AGPL?",
+    answer: "Using SecureStor internally does not require one. If you modify SecureStor and offer it to others over a network, the AGPL requires you to publish your changes. If your legal team can't accept that, the Team and Enterprise plans include a commercial license without AGPL obligations."
+  },
+  {
+    question: "Is there a free trial or discount?",
+    answer: "Team comes with a 30-day free trial. Public open source projects, schools and non-profits get Team for free, and startups with under 20 employees get 50% off their first year."
+  },
+  {
     question: "How does migration from JFrog Artifactory or Nexus work?",
-    answer: "We provide a dedicated CLI tool 'securestor-migrate' that connects to your existing registry and seamlessly replicates artifacts, checksums, and metadata. For Enterprise customers, our solution engineering team handles the entire migration plan."
+    answer: "We provide a dedicated CLI tool 'securestor-migrate' that connects to your existing registry and seamlessly replicates artifacts, checksums, and metadata. On the Enterprise plan, our solution engineering team handles the entire migration for you."
   },
   {
     question: "Can I host SecureStor on my own infrastructure?",
-    answer: "Yes. Our Enterprise plan includes a self-hosted option that supports Kubernetes (Helm charts), OpenShift, and bare metal Docker deployments. We also support air-gapped environments."
+    answer: "Yes. Every edition is self-hosted and supports Kubernetes (Helm charts), OpenShift, and bare metal Docker deployments. Air-gapped installations are supported on the Enterprise plan."
   },
   {
     question: "Is SecureStor SOC 2 Type II compliant?",

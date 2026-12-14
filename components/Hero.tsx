@@ -26,12 +26,12 @@ const Hero: React.FC = () => {
           <a href="https://github.com/securestor/securestor" target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-bold text-lg transition-all shadow-lg shadow-indigo-500/20 flex items-center gap-2">
             Start Open Source <ArrowRight className="h-5 w-5" />
           </a>
-          <a href="https://github.com/securestor/securestor#readme" target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold text-lg transition-all border border-slate-700">
-            View Documentation
+          <a href="#pricing" className="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold text-lg transition-all border border-slate-700">
+            Compare Plans
           </a>
         </div>
 
-        <div className="mt-12 flex justify-center gap-8 text-slate-500 text-sm font-medium">
+        <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 text-slate-500 text-sm font-medium">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Production Ready
           </div>
@@ -39,7 +39,7 @@ const Hero: React.FC = () => {
             <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Open Source
           </div>
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" /> 99.99% Uptime
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Free to Self-Host
           </div>
         </div>
 

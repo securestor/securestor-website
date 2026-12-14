@@ -18,9 +18,26 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Features', href: '#features' },
   { label: 'Security', href: '#security' },
   { label: 'Enterprise', href: '#enterprise' },
-  // { label: 'Pricing', href: '#pricing' },
+  { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
 ];
+
+export const LINKS = {
+  github: 'https://github.com/securestor/securestor',
+  docs: 'https://github.com/securestor/securestor#readme',
+  releases: 'https://github.com/securestor/securestor/releases',
+  discussions: 'https://github.com/securestor/securestor/discussions',
+  license: 'https://github.com/securestor/securestor/blob/main/LICENSE',
+  salesEmail: 'sales@securestor.io',
+  privacyEmail: 'privacy@securestor.io',
+};
+
+/** Event used by pricing CTAs to preselect a plan in the contact form. */
+export const SELECT_PLAN_EVENT = 'securestor:select-plan';
+
+export const selectPlan = (plan: string) => {
+  window.dispatchEvent(new CustomEvent(SELECT_PLAN_EVENT, { detail: plan }));
+};
 
 export const FEATURES: Feature[] = [
   // Artifact Management

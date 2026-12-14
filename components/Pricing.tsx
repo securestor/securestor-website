@@ -1,227 +1,309 @@
-import React from 'react';
-import { Check, X, HelpCircle, Server, Cloud, Shield } from 'lucide-react';
+import React, { useState } from 'react';
+import { Check, Minus, Github, Heart, GraduationCap, Rocket } from 'lucide-react';
+import { LINKS, selectPlan } from '../constants';
 
-const TIERS = [
+type Billing = 'annual' | 'monthly';
+
+interface Tier {
+  id: string;
+  name: string;
+  tagline: string;
+  price: { annual: string; monthly: string };
+  period?: { annual: string; monthly: string };
+  footnote?: { annual: string; monthly: string };
+  features: string[];
+  cta: { label: string; href: string; external?: boolean };
+  highlighted?: boolean;
+  badge?: string;
+}
+
+// Prices in USD. Edit here to change what the site shows.
+const TIERS: Tier[] = [
   {
+    id: 'community',
     name: 'Community',
-    price: '$0',
-    description: 'Perfect for individuals and open-source projects.',
+    tagline: 'Open source, self-hosted. Free forever.',
+    price: { annual: '$0', monthly: '$0' },
+    period: { annual: 'forever', monthly: 'forever' },
+    footnote: { annual: 'AGPL-3.0 licensed', monthly: 'AGPL-3.0 licensed' },
     features: [
-      'Docker & NPM support',
-      '50GB Storage',
-      'Basic Vulnerability Scanning',
-      'Community Support',
-      '1 User'
+      'Unlimited users and repositories',
+      'Docker/OCI, npm, Maven, PyPI, Helm, Generic',
+      'Vulnerability scanning (Grype, dep-scan, Blint)',
+      'SBOM generation (CycloneDX)',
+      'Docker Hub & npm proxy caching',
+      'OIDC login & basic RBAC',
+      'Community support on GitHub',
     ],
-    cta: 'Start for Free',
-    highlighted: false
+    cta: { label: 'Deploy from GitHub', href: LINKS.github, external: true },
   },
   {
+    id: 'team',
     name: 'Team',
-    price: '$10',
-    period: '/user/mo',
-    description: 'Full security suite for growing engineering teams.',
+    tagline: 'For teams shipping to production.',
+    price: { annual: '$249', monthly: '$299' },
+    period: { annual: '/month', monthly: '/month' },
+    footnote: {
+      annual: 'Billed $2,990/year · up to 25 users · +$10/user after',
+      monthly: 'Billed monthly · up to 25 users · +$12/user after',
+    },
     features: [
-      'All Package Formats',
-      '1TB Storage per User',
-      'Real-time Vulnerability Blocking',
-      'Automatic SBOM Generation',
-      'Email Support (12h SLA)',
-      'Unlimited Users'
+      'Everything in Community, plus:',
+      'Commercial license (no AGPL obligations)',
+      'Policy gates: block critical CVEs & bad licenses',
+      'SAML SSO & fine-grained RBAC',
+      'Audit log export (1-year retention)',
+      'Signed builds & guaranteed security patches',
+      'Email support, next-business-day response',
     ],
-    cta: 'Start Trial',
+    cta: { label: 'Start 30-day free trial', href: '#contact' },
     highlighted: true,
-    badge: 'Most Popular'
+    badge: 'Most popular',
   },
   {
-    name: 'SaaS Enterprise',
-    price: '$750',
-    period: '/mo',
-    description: 'Fully managed dedicated instance with high-performance SLA.',
+    id: 'enterprise',
+    name: 'Enterprise',
+    tagline: 'For regulated and large-scale organizations.',
+    price: { annual: '$15,000', monthly: 'Custom' },
+    period: { annual: '/year starting', monthly: '' },
+    footnote: { annual: 'Unlimited users · annual contract', monthly: 'Annual contracts only' },
     features: [
-      'Unlimited Storage',
-      'SSO (SAML/OIDC) & RBAC',
-      'Zero Maintenance',
-      'Multi-Region Replication',
-      '99.99% Uptime SLA',
-      'Priority 24/7 Support'
+      'Everything in Team, plus:',
+      'High availability & multi-region replication',
+      'Air-gapped & offline deployment',
+      'SCIM provisioning & tenant isolation',
+      'CRA / SOC 2 / EO 14028 compliance reports',
+      '7-year immutable audit retention',
+      '24/7 support, 4-hour critical SLA',
+      'Dedicated solutions engineer & migration help',
     ],
-    cta: 'Contact Sales',
-    highlighted: false
+    cta: { label: 'Talk to sales', href: '#contact' },
   },
-  {
-    name: 'Self-Managed',
-    price: '$2,999',
-    period: '/year',
-    description: 'Complete control for air-gapped and regulated environments.',
-    features: [
-      'Deploy on Kubernetes / Bare Metal',
-      'Full Data Sovereignty',
-      'Air-Gap Compatible',
-      'Direct DB Access',
-      'Custom Backup Policies',
-      'Dedicated Solution Engineer'
-    ],
-    cta: 'Buy License',
-    highlighted: false
-  }
 ];
 
-const ADDONS = [
+type Cell = boolean | string;
+const MATRIX: { group: string; rows: [string, Cell, Cell, Cell][] }[] = [
   {
-    name: "Compliance Pack",
-    price: "+$999/mo",
-    description: "Advanced analytics, long-term audit retention (7 years), and automated regulatory reporting (SOC2, ISO)."
+    group: 'Artifact management',
+    rows: [
+      ['All package formats', true, true, true],
+      ['Proxy / remote caching', true, true, true],
+      ['Users & repositories', 'Unlimited', '25 incl.', 'Unlimited'],
+      ['Erasure-coded storage', true, true, true],
+      ['High availability clustering', false, false, true],
+      ['Multi-region replication', false, false, true],
+    ],
   },
   {
-    name: "AI Risk Engine",
-    price: "+$499/mo",
-    description: "Predictive supply chain risk analysis using AI to detect malicious typosquatting and zero-day threats before they are disclosed."
-  }
+    group: 'Security & compliance',
+    rows: [
+      ['Vulnerability scanning', true, true, true],
+      ['SBOM generation', true, true, true],
+      ['Policy gates (block on CVE / license)', false, true, true],
+      ['AI supply-chain risk analysis', false, false, true],
+      ['Audit log retention', '30 days', '1 year', '7 years'],
+      ['Regulatory reports (CRA, SOC 2, EO 14028)', false, false, true],
+    ],
+  },
+  {
+    group: 'Identity & access',
+    rows: [
+      ['OIDC login', true, true, true],
+      ['SAML SSO', false, true, true],
+      ['SCIM provisioning', false, false, true],
+    ],
+  },
+  {
+    group: 'Licensing & support',
+    rows: [
+      ['License', 'AGPL-3.0', 'Commercial', 'Commercial'],
+      ['Support', 'GitHub', 'Email, next business day', '24/7, 4h critical SLA'],
+      ['Migration from Artifactory / Nexus', 'Self-serve CLI', 'Self-serve CLI', 'Done for you'],
+    ],
+  },
 ];
+
+const PROGRAMS = [
+  {
+    icon: Heart,
+    title: 'Open source projects',
+    text: 'Team plan free for public OSS projects and foundations.',
+  },
+  {
+    icon: Rocket,
+    title: 'Startups',
+    text: '50% off Team for your first year if you have under 20 employees.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Education & non-profit',
+    text: 'Team plan free for universities, schools and registered non-profits.',
+  },
+];
+
+const renderCell = (value: Cell) => {
+  if (value === true) return <Check className="h-5 w-5 text-emerald-400 mx-auto" aria-label="Included" />;
+  if (value === false) return <Minus className="h-5 w-5 text-slate-700 mx-auto" aria-label="Not included" />;
+  return <span className="text-sm text-slate-300">{value}</span>;
+};
 
 const Pricing: React.FC = () => {
-  return null;
-  /* 
+  const [billing, setBilling] = useState<Billing>('annual');
+
   return (
     <section id="pricing" className="py-24 bg-slate-900 scroll-mt-20 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-base font-semibold text-indigo-400 tracking-wide uppercase">Transparent Pricing</h2>
+        <div className="text-center mb-12">
+          <h2 className="text-base font-semibold text-indigo-400 tracking-wide uppercase">Pricing</h2>
           <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
-            SaaS & Hybrid Deployment Models
+            Free to self-host. Paid when you need more.
           </p>
           <p className="mt-4 max-w-2xl text-xl text-slate-400 mx-auto">
-            Choose the deployment that fits your security posture. From fully managed SaaS to air-gapped on-premise.
+            The core is open source and stays that way. Paid plans add a commercial license, governance and
+            support for teams running SecureStor in production.
           </p>
         </div>
 
-        {/* Competitor Comparison Strip *\/}
-        <div className="mb-16 bg-slate-950 rounded-xl border border-slate-800 p-6 max-w-4xl mx-auto hidden md:block">
-           <h3 className="text-center text-white font-bold mb-6">Why switch from legacy vendors?</h3>
-           <div className="grid grid-cols-3 gap-4 text-sm">
-              <div className="col-span-1 text-slate-400 font-medium">Feature</div>
-              <div className="col-span-1 text-center font-bold text-indigo-400">SecureStor</div>
-              <div className="col-span-1 text-center text-slate-500">Legacy Vendors (JFrog/Nexus)</div>
-              
-              <div className="col-span-3 h-px bg-slate-800 my-2"></div>
-
-              <div className="col-span-1 text-slate-300">Security Scanning</div>
-              <div className="col-span-1 text-center text-emerald-400 flex justify-center"><Check className="w-4 h-4"/> <span className="ml-1">Included</span></div>
-              <div className="col-span-1 text-center text-slate-500">$$$ Add-on</div>
-
-              <div className="col-span-3 h-px bg-slate-800 my-2"></div>
-
-              <div className="col-span-1 text-slate-300">High Availability</div>
-              <div className="col-span-1 text-center text-emerald-400 flex justify-center"><Check className="w-4 h-4"/> <span className="ml-1">Standard</span></div>
-              <div className="col-span-1 text-center text-slate-500">Enterprise Only</div>
-
-               <div className="col-span-3 h-px bg-slate-800 my-2"></div>
-
-              <div className="col-span-1 text-slate-300">Pricing Model</div>
-              <div className="col-span-1 text-center text-emerald-400">Flat User Fee ($10)</div>
-              <div className="col-span-1 text-center text-slate-500">Complex / Consumption</div>
-           </div>
+        {/* Billing toggle */}
+        <div className="flex justify-center mb-12">
+          <div className="inline-flex items-center rounded-full bg-slate-950 border border-slate-800 p-1" role="radiogroup" aria-label="Billing period">
+            {(['annual', 'monthly'] as Billing[]).map((b) => (
+              <button
+                key={b}
+                role="radio"
+                aria-checked={billing === b}
+                onClick={() => setBilling(b)}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-colors ${
+                  billing === b ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {b === 'annual' ? 'Annual' : 'Monthly'}
+                {b === 'annual' && (
+                  <span className={`ml-2 text-xs ${billing === b ? 'text-indigo-200' : 'text-emerald-400'}`}>2 months free</span>
+                )}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Pricing Cards Grid - Updated to lg:grid-cols-4 to accommodate 4 tiers *\/}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-16">
+        {/* Plan cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-20">
           {TIERS.map((tier) => (
-            <div 
-              key={tier.name} 
-              className={`relative flex flex-col rounded-2xl border ${
-                tier.highlighted 
-                  ? 'border-indigo-500 bg-slate-800 shadow-2xl shadow-indigo-500/20 z-10 scale-105' 
-                  : 'border-slate-800 bg-slate-900/50'
-              } p-6`}
+            <div
+              key={tier.id}
+              className={`relative flex flex-col rounded-2xl border p-8 ${
+                tier.highlighted
+                  ? 'border-indigo-500 bg-slate-800 shadow-2xl shadow-indigo-500/20 lg:-my-4 lg:py-12'
+                  : 'border-slate-800 bg-slate-950/60'
+              }`}
             >
-              {tier.highlighted && (
+              {tier.badge && (
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full">
                   {tier.badge}
                 </div>
               )}
-              
-              <div className="mb-6">
-                <h3 className="text-lg font-medium text-white">{tier.name}</h3>
-                <div className="mt-4 flex items-baseline text-white">
-                  <span className="text-3xl font-extrabold tracking-tight">{tier.price}</span>
-                  {tier.period && <span className="ml-1 text-sm font-medium text-slate-400">{tier.period}</span>}
-                </div>
-                <p className="mt-2 text-xs text-slate-400 min-h-[40px]">{tier.description}</p>
+
+              <h3 className="text-xl font-bold text-white">{tier.name}</h3>
+              <p className="mt-1 text-sm text-slate-400">{tier.tagline}</p>
+
+              <div className="mt-6 flex items-baseline text-white">
+                <span className="text-4xl font-extrabold tracking-tight">{tier.price[billing]}</span>
+                {tier.period?.[billing] && (
+                  <span className="ml-2 text-sm font-medium text-slate-400">{tier.period[billing]}</span>
+                )}
               </div>
+              {tier.footnote && <p className="mt-2 text-xs text-slate-500 min-h-[32px]">{tier.footnote[billing]}</p>}
 
-              <ul className="space-y-4 mb-8 flex-1">
-                {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start">
-                    <div className="flex-shrink-0">
-                      <Check className="h-4 w-4 text-indigo-400" />
-                    </div>
-                    <p className="ml-3 text-sm text-slate-300">{feature}</p>
-                  </li>
-                ))}
-              </ul>
-
-              <a 
-                href={tier.name.includes('Enterprise') || tier.name === 'Self-Managed' ? '#contact' : '#'}
-                className={`w-full block text-center py-3 px-6 rounded-lg font-medium transition-colors text-sm ${
+              <a
+                href={tier.cta.href}
+                {...(tier.cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                onClick={() => !tier.cta.external && selectPlan(tier.name)}
+                className={`mt-6 w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold transition-colors text-sm ${
                   tier.highlighted
                     ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
                     : 'bg-slate-700 hover:bg-slate-600 text-white'
                 }`}
               >
-                {tier.cta}
+                {tier.cta.external && <Github className="h-4 w-4" />}
+                {tier.cta.label}
+              </a>
+
+              <ul className="mt-8 space-y-3 flex-1">
+                {tier.features.map((feature) => {
+                  const isHeader = feature.endsWith('plus:');
+                  return (
+                    <li key={feature} className="flex items-start">
+                      {!isHeader && <Check className="h-4 w-4 mt-0.5 flex-shrink-0 text-indigo-400" />}
+                      <p className={`text-sm ${isHeader ? 'font-semibold text-white' : 'ml-3 text-slate-300'}`}>
+                        {feature}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Feature matrix */}
+        <div className="max-w-6xl mx-auto mb-20">
+          <h3 className="text-2xl font-bold text-white text-center mb-8">Compare plans</h3>
+          <div className="overflow-x-auto rounded-xl border border-slate-800">
+            <table className="min-w-full text-left">
+              <thead className="bg-slate-950">
+                <tr>
+                  <th scope="col" className="py-4 px-6 text-sm font-semibold text-slate-400 w-2/5">Feature</th>
+                  {TIERS.map((t) => (
+                    <th key={t.id} scope="col" className={`py-4 px-6 text-sm font-bold text-center ${t.highlighted ? 'text-indigo-400' : 'text-white'}`}>
+                      {t.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {MATRIX.map((section) => (
+                  <React.Fragment key={section.group}>
+                    <tr className="bg-slate-900">
+                      <th colSpan={4} scope="colgroup" className="py-3 px-6 text-xs font-bold uppercase tracking-wider text-indigo-400">
+                        {section.group}
+                      </th>
+                    </tr>
+                    {section.rows.map(([label, ...cells]) => (
+                      <tr key={label} className="border-t border-slate-800 bg-slate-950/40">
+                        <th scope="row" className="py-3 px-6 text-sm font-normal text-slate-300">{label}</th>
+                        {cells.map((c, i) => (
+                          <td key={i} className={`py-3 px-6 text-center ${i === 1 ? 'bg-indigo-900/10' : ''}`}>{renderCell(c)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Discount programs */}
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+          {PROGRAMS.map((p) => (
+            <div key={p.title} className="bg-slate-950 border border-slate-800 rounded-xl p-6">
+              <p.icon className="h-6 w-6 text-indigo-400 mb-3" />
+              <h4 className="text-white font-semibold">{p.title}</h4>
+              <p className="mt-1 text-sm text-slate-400">{p.text}</p>
+              <a href="#contact" onClick={() => selectPlan(`Program: ${p.title}`)} className="mt-3 inline-block text-sm text-indigo-400 hover:text-indigo-300">
+                Apply →
               </a>
             </div>
           ))}
         </div>
 
-        {/* Deployment Models & Add-ons *\/}
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="bg-slate-950 border border-slate-800 rounded-xl p-8">
-             <h3 className="text-white font-bold text-xl mb-6 flex items-center gap-2">
-                <Server className="h-5 w-5 text-indigo-400"/> Deployment Details
-             </h3>
-             <div className="space-y-6">
-                <div className="flex gap-4">
-                   <div className="bg-slate-900 p-2 rounded h-fit"><Cloud className="h-5 w-5 text-sky-400"/></div>
-                   <div>
-                      <h4 className="text-white font-semibold">SaaS Enterprise ($750/mo)</h4>
-                      <p className="text-sm text-slate-400">Hosted on our SOC2 compliant cloud. We handle upgrades, backups, and scaling. Includes high-performance global CDN.</p>
-                   </div>
-                </div>
-                <div className="flex gap-4">
-                   <div className="bg-slate-900 p-2 rounded h-fit"><Shield className="h-5 w-5 text-emerald-400"/></div>
-                   <div>
-                      <h4 className="text-white font-semibold">Self-Managed ($2,999/yr)</h4>
-                      <p className="text-sm text-slate-400">Fixed annual license fee. You deploy on your own infrastructure (AWS, Azure, On-prem). Ideal for air-gapped networks.</p>
-                   </div>
-                </div>
-             </div>
-          </div>
-
-          <div className="bg-slate-950 border border-slate-800 rounded-xl p-8">
-             <h3 className="text-white font-bold text-xl mb-6">Enterprise Add-ons</h3>
-             <div className="space-y-4">
-                {ADDONS.map((addon, idx) => (
-                   <div key={idx} className="flex justify-between items-start border-b border-slate-900 pb-4 last:border-0 last:pb-0">
-                      <div>
-                         <h4 className="text-white font-semibold">{addon.name}</h4>
-                         <p className="text-sm text-slate-400 mt-1">{addon.description}</p>
-                      </div>
-                      <span className="text-indigo-400 font-bold whitespace-nowrap ml-4">{addon.price}</span>
-                   </div>
-                ))}
-             </div>
-          </div>
-        </div>
-        
-        <div className="mt-8 text-center text-sm text-slate-500">
-           Prices in USD. VAT may apply based on your location.
-        </div>
+        <p className="mt-10 text-center text-sm text-slate-500">
+          Prices in USD, excluding VAT and sales tax. Community edition is licensed under{' '}
+          <a href={LINKS.license} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-300">AGPL-3.0</a>.
+        </p>
       </div>
     </section>
   );
-  */
 };
 
 export default Pricing;

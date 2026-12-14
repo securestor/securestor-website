@@ -20,7 +20,7 @@ const Enterprise: React.FC = () => {
       title: "Compliance & Auditing",
       description: "Maintain full visibility into your supply chain with immutable audit logs and automated compliance reporting.",
       icon: FileText,
-      items: ["SOC 2 Compliance", "Immutable Audit Trails", "License Enforcement"]
+      items: ["SOC 2 Audit Evidence", "Immutable Audit Trails", "License Enforcement"]
     }
   ];
 

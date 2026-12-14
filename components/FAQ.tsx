@@ -27,12 +27,12 @@ const FAQS = [
     answer: "Yes. Every edition is self-hosted and supports Kubernetes (Helm charts), OpenShift, and bare metal Docker deployments. Air-gapped installations are supported on the Enterprise plan."
   },
   {
-    question: "Is SecureStor SOC 2 Type II compliant?",
-    answer: "Yes, we are fully SOC 2 Type II compliant. Our infrastructure includes automated evidence collection, and we can provide our latest audit report upon request after signing an NDA."
+    question: "Does SecureStor help with SOC 2 or ISO 27001 audits?",
+    answer: "Yes. SecureStor runs in your own environment, so it falls under your existing controls and audit scope. It supplies the evidence auditors ask for: immutable audit logs, role-based access control, encryption, vulnerability scan history and SBOMs for every artifact. SecureStor itself does not currently hold a SOC 2 or ISO 27001 certification."
   },
   {
     question: "How do you handle high availability?",
-    answer: "SecureStor uses a distributed architecture with Redis Sentinel for metadata clustering and supports S3-compatible object storage (AWS S3, MinIO, GCS) for artifact data, ensuring 99.99% uptime and durability."
+    answer: "SecureStor uses a distributed architecture with Redis Sentinel for metadata clustering and supports S3-compatible object storage (AWS S3, MinIO, GCS) for artifact data, so you can run it highly available with no single point of failure."
   },
   {
     question: "Do you support OIDC/SAML for Single Sign-On?",

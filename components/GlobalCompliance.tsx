@@ -31,7 +31,7 @@ const REGIONS = [
     flag: '🌍',
     title: 'ISO 27001 & SOC 2',
     description: 'International standards for information security management and data privacy.',
-    solution: 'SecureStor is SOC 2 Type II ready with end-to-end encryption and strict RBAC enforcement.',
+    solution: 'Immutable audit logs, encryption and strict RBAC give your auditors the evidence they need.',
     color: 'border-emerald-500/30'
   }
 ];

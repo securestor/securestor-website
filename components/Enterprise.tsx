@@ -6,21 +6,21 @@ const Enterprise: React.FC = () => {
   const enterpriseFeatures = [
     {
       title: "Identity & Access Management",
-      description: "Seamlessly integrate with your existing identity providers including Okta, Auth0, and Keycloak via OIDC/SAML.",
+      description: "Seamlessly integrate with your existing identity providers including Okta, Auth0, Keycloak, ADFS and Entra ID via OIDC or SAML 2.0.",
       icon: Key,
       items: ["Single Sign-On (SSO)", "Fine-grained RBAC", "API Token Scoping"]
     },
     {
-      title: "Global Infrastructure",
-      description: "Deploy across multiple regions with active-active replication to ensure low latency and high availability.",
+      title: "Resilient Infrastructure",
+      description: "Run several API servers for availability, keep copies of artifacts on additional storage nodes, and move artifacts to air-gapped sites in signed bundles.",
       icon: Globe,
-      items: ["Multi-Region Sync", "Geo-DNS Routing", "Disaster Recovery"]
+      items: ["Storage Node Replication", "Air-Gapped Transfer Bundles", "Backup & Restore"]
     },
     {
       title: "Compliance & Auditing",
-      description: "Maintain full visibility into your supply chain with immutable audit logs and automated compliance reporting.",
+      description: "Maintain full visibility into your supply chain with tamper-evident audit logs, Cyber Resilience Act reports and evidence bundles for auditors.",
       icon: FileText,
-      items: ["SOC 2 Audit Evidence", "Immutable Audit Trails", "License Enforcement"]
+      items: ["SOC 2 Audit Evidence", "Tamper-Evident Audit Log", "CRA Technical File"]
     }
   ];
 
@@ -61,7 +61,7 @@ const Enterprise: React.FC = () => {
         <div className="mt-16 bg-gradient-to-r from-indigo-900/20 to-slate-900 border border-indigo-500/20 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
             <h3 className="text-2xl font-bold text-white mb-2">Need a custom deployment?</h3>
-            <p className="text-slate-400">We offer on-premise installation and dedicated support for enterprise clients.</p>
+            <p className="text-slate-400">We help enterprise customers install SecureStor in their own environment.</p>
           </div>
           <a href="#contact" onClick={() => selectPlan('Enterprise')} className="bg-white text-slate-900 hover:bg-slate-100 px-8 py-3 rounded-lg font-bold transition-colors whitespace-nowrap">
             Contact Sales

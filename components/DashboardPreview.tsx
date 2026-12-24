@@ -68,7 +68,7 @@ const DashboardPreview: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-white">Supply Chain Visibility</h4>
-                  <p className="text-sm text-slate-400">Generate SBOMs automatically for all Docker images.</p>
+                  <p className="text-sm text-slate-400">Get an SBOM for scanned images and packages automatically.</p>
                 </div>
               </li>
             </ul>
@@ -78,7 +78,7 @@ const DashboardPreview: React.FC = () => {
           <div className="bg-slate-950 rounded-2xl border border-slate-800 p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-8 border-b border-slate-800 pb-4">
               <h3 className="text-white font-bold text-lg">Security Overview</h3>
-              <span className="text-xs text-slate-500 bg-slate-900 px-2 py-1 rounded">Last 7 Days</span>
+              <span className="text-xs text-slate-500 bg-slate-900 px-2 py-1 rounded">Sample data</span>
             </div>
 
             <div className="space-y-8">

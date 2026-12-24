@@ -4,27 +4,27 @@ import { Database, HardDrive, Server, Zap, Layers } from 'lucide-react';
 const TECH_STACK = [
   {
     title: 'Erasure Coding',
-    description: 'Configurable redundancy schemes (8+4, 16+8) ensuring data durability even in the event of multiple disk failures.',
+    description: 'Configurable Reed-Solomon schemes (e.g. 8+4, 16+8) with shards spread across separate disks, so artifacts survive the loss of whole disks and corrupt shards are rebuilt automatically.',
     icon: Layers,
     tech: 'Reed-Solomon'
   },
   {
     title: 'Metadata Store',
-    description: 'High-performance PostgreSQL cluster with streaming replication for atomic metadata operations and complex queries.',
+    description: 'PostgreSQL holds all metadata. Bring your own highly available PostgreSQL for production, or use the one that comes with the deployment.',
     icon: Database,
     tech: 'PostgreSQL'
   },
   {
     title: 'Cache Layer',
-    description: 'Distributed Redis Sentinel cluster for sub-millisecond session management and hot artifact metadata caching.',
+    description: 'Redis shares sessions, rate limits and cached metadata between API servers, with Redis Sentinel for failover.',
     icon: Zap,
     tech: 'Redis Sentinel'
   },
   {
     title: 'Blob Storage',
-    description: 'Flexible backend storage supporting local NVMe filesystem or cloud object stores like AWS S3 and GCS.',
+    description: 'Store artifacts on local disks or in object storage: S3 and compatible stores, Google Cloud Storage or Azure Blob Storage.',
     icon: HardDrive,
-    tech: 'S3 / GCS / FS'
+    tech: 'S3 / GCS / Azure / Disk'
   }
 ];
 

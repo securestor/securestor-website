@@ -8,11 +8,15 @@ const FAQS = [
   },
   {
     question: "What do the paid plans add?",
-    answer: "Team adds a commercial license, policy gates that block vulnerable or non-compliant artifacts, SAML SSO, audit log export and guaranteed support. Enterprise adds high availability, multi-region replication, air-gapped deployment, compliance reporting and a 24/7 SLA."
+    answer: "Team adds a commercial license, SAML single sign-on, compliance policies with starter templates, and support. Enterprise adds SCIM, Cyber Resilience Act reports and technical files, evidence export, signed transfer bundles for air-gapped sites, replication to additional storage nodes and priority support with response times agreed in your contract. Blocking downloads with critical vulnerabilities is free in every edition."
+  },
+  {
+    question: "Which parts are open source?",
+    answer: "The core is on GitHub under AGPL-3.0: all package formats, scanning, SBOMs, the download gate, tenants, OIDC sign-in and the audit log. It builds and runs on its own. The features that only Team and Enterprise have are developed separately under a commercial license. Moving to a paid plan keeps your database and artifacts, and if a plan ends, your data stays readable."
   },
   {
     question: "Do I need a commercial license because of the AGPL?",
-    answer: "Using SecureStor internally does not require one. If you modify SecureStor and offer it to others over a network, the AGPL requires you to publish your changes. If your legal team can't accept that, the Team and Enterprise plans include a commercial license without AGPL obligations."
+    answer: "Using SecureStor internally does not require one. If you modify SecureStor and offer it to others over a network, the AGPL requires you to publish your changes. If your legal team can't accept that, the Team and Enterprise plans include a commercial license for SecureStor instead of the AGPL. Bundled third-party tools, such as scanners, keep their own open-source licenses."
   },
   {
     question: "Is there a free trial or discount?",
@@ -20,23 +24,23 @@ const FAQS = [
   },
   {
     question: "How does migration from JFrog Artifactory or Nexus work?",
-    answer: "We provide a dedicated CLI tool 'securestor-migrate' that connects to your existing registry and seamlessly replicates artifacts, checksums, and metadata. On the Enterprise plan, our solution engineering team handles the entire migration for you."
+    answer: "The included securestor-migrate tool copies npm, PyPI, Docker, Maven and generic repositories from Artifactory or Nexus, verifying checksums and resuming where it left off, and every copied artifact is scanned on arrival. You can also put SecureStor's remote proxy in front of your existing registry, so artifacts move over as your builds pull them while both systems run side by side. On the Enterprise plan, we plan and run the migration with you."
   },
   {
     question: "Can I host SecureStor on my own infrastructure?",
-    answer: "Yes. Every edition is self-hosted and supports Kubernetes (Helm charts), OpenShift, and bare metal Docker deployments. Air-gapped installations are supported on the Enterprise plan."
+    answer: "Yes. Every edition is self-hosted and runs on Kubernetes (official Helm chart) or plain Docker / Docker Compose. For sites without a network, the Enterprise plan adds signed transfer bundles that carry artifacts in and are checked on arrival."
   },
   {
     question: "Does SecureStor help with SOC 2 or ISO 27001 audits?",
-    answer: "Yes. SecureStor runs in your own environment, so it falls under your existing controls and audit scope. It supplies the evidence auditors ask for: immutable audit logs, role-based access control, encryption, vulnerability scan history and SBOMs for every artifact. SecureStor itself does not currently hold a SOC 2 or ISO 27001 certification."
+    answer: "Yes. SecureStor runs in your own environment, so it falls under your existing controls and audit scope. It supplies the evidence auditors ask for: tamper-evident audit logs, role-based access control, encryption, vulnerability scan history and SBOMs for every artifact. SecureStor itself does not currently hold a SOC 2 or ISO 27001 certification."
   },
   {
     question: "How do you handle high availability?",
-    answer: "SecureStor uses a distributed architecture with Redis Sentinel for metadata clustering and supports S3-compatible object storage (AWS S3, MinIO, GCS) for artifact data, so you can run it highly available with no single point of failure."
+    answer: "Run several API servers behind a load balancer, with shared or object storage (S3, Google Cloud Storage or Azure), your own highly available PostgreSQL and Redis Sentinel. The Helm chart supports this in every edition, and on the Enterprise plan we help you plan and run it."
   },
   {
     question: "Do you support OIDC/SAML for Single Sign-On?",
-    answer: "Absolutely. We integrate natively with Keycloak, Okta, Auth0, and Microsoft Entra ID (Azure AD) to map your existing groups to SecureStor RBAC policies."
+    answer: "OIDC is supported today in every edition and works with Keycloak, Okta, Auth0 and Microsoft Entra ID (Azure AD), with optional MFA enforcement and email-domain restrictions. SAML 2.0 is part of the Team and Enterprise plans and is supported for standard identity providers such as Okta, Microsoft Entra ID, ADFS, Ping Identity and OneLogin, with signed assertions, replay protection and the same MFA and domain policies."
   }
 ];
 

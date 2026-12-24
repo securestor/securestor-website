@@ -6,8 +6,8 @@ const REGIONS = [
     region: 'United States',
     flag: '🇺🇸',
     title: 'Executive Order 14028',
-    description: 'Mandates SBOMs (Software Bill of Materials) for all software sold to the federal government.',
-    solution: 'SecureStor automatically generates CycloneDX SBOMs for every Docker image push.',
+    description: 'Made software supply-chain security and SBOMs (Software Bill of Materials) a topic in federal purchasing. Agencies can ask their suppliers for them.',
+    solution: 'SecureStor generates a CycloneDX SBOM when it scans an image or package, ready to hand over.',
     color: 'border-blue-500/30'
   },
   {
@@ -15,7 +15,7 @@ const REGIONS = [
     flag: '🇪🇺',
     title: 'Cyber Resilience Act (CRA)',
     description: 'Requires manufacturers to ensure cybersecurity for the entire lifecycle of products with digital elements.',
-    solution: 'Our automated vulnerability scanning ensures you never ship a product with known critical CVEs.',
+    solution: 'Automated scanning finds known vulnerabilities, and the download gate can block artifacts with critical CVEs.',
     color: 'border-yellow-500/30'
   },
   {
@@ -23,7 +23,7 @@ const REGIONS = [
     flag: '🇮🇳',
     title: 'CERT-In Directives',
     description: 'Mandates secure development practices and 6-hour reporting windows for cyber incidents.',
-    solution: 'Immutable audit logs track every artifact access, aiding in rapid incident forensics and reporting.',
+    solution: 'Tamper-evident audit logs track every artifact access, aiding in rapid incident forensics and reporting.',
     color: 'border-orange-500/30'
   },
   {
@@ -31,7 +31,7 @@ const REGIONS = [
     flag: '🌍',
     title: 'ISO 27001 & SOC 2',
     description: 'International standards for information security management and data privacy.',
-    solution: 'Immutable audit logs, encryption and strict RBAC give your auditors the evidence they need.',
+    solution: 'Tamper-evident audit logs, encryption and strict RBAC give your auditors the evidence they need.',
     color: 'border-emerald-500/30'
   }
 ];
@@ -52,23 +52,23 @@ const GlobalCompliance: React.FC = () => {
               Don't let compliance slow you down
             </p>
             <p className="mt-4 text-xl text-slate-400">
-              Cybersecurity regulations are tightening globally. Whether it's the <strong>US Executive Order</strong> or the <strong>EU Cyber Resilience Act</strong>, using non-compliant tools puts your business at risk of fines and contract losses.
+              Cybersecurity regulations are tightening globally. Whether it's the <strong>US Executive Order</strong> or the <strong>EU Cyber Resilience Act</strong>, you need to know what is in your software and be able to show it.
             </p>
             <div className="mt-8 flex gap-4">
               <div className="flex items-center gap-2 text-slate-300 text-sm font-medium bg-slate-900 px-4 py-2 rounded-full border border-slate-800">
-                <ShieldAlert className="h-4 w-4 text-red-400" /> Avoid Fines
+                <ShieldAlert className="h-4 w-4 text-red-400" /> Know Your Risks
               </div>
               <div className="flex items-center gap-2 text-slate-300 text-sm font-medium bg-slate-900 px-4 py-2 rounded-full border border-slate-800">
-                <FileCheck className="h-4 w-4 text-emerald-400" /> Auto-Report
+                <FileCheck className="h-4 w-4 text-emerald-400" /> Reports Prepared
               </div>
             </div>
           </div>
           <div className="bg-slate-900/50 rounded-2xl p-8 border border-slate-800 backdrop-blur-sm">
              <h3 className="text-white font-bold mb-4 flex items-center gap-2"><Landmark className="h-5 w-5 text-indigo-400"/> Why this matters now</h3>
              <p className="text-slate-400 mb-4">
-                "By 2025, 60% of organizations will use cybersecurity risk as a primary determinant in conducting third-party transactions and business engagements."
+                Since 11 September 2026, the Cyber Resilience Act requires manufacturers to report actively exploited vulnerabilities and severe incidents. Its main requirements apply from 11 December 2027.
              </p>
-             <cite className="text-slate-500 not-italic block text-right">— Gartner Research</cite>
+             <cite className="text-slate-500 not-italic block text-right">Regulation (EU) 2024/2847, Article 71</cite>
           </div>
         </div>
 

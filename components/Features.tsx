@@ -25,7 +25,7 @@ const Features: React.FC = () => {
             Everything you need to manage artifacts
           </p>
           <p className="mt-4 max-w-2xl text-xl text-slate-400 mx-auto">
-            From automated security scanning to multi-region replication, SecureStor is built for the modern enterprise.
+            From automated security scanning to Cyber Resilience Act evidence, SecureStor is built for the modern enterprise.
           </p>
         </div>
 

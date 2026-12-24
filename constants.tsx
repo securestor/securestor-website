@@ -43,19 +43,19 @@ export const FEATURES: Feature[] = [
   // Artifact Management
   {
     title: 'Multi-Format Support',
-    description: 'Unified storage for Docker, npm, Maven, PyPI, Helm, and Generic artifacts.',
+    description: 'Unified storage for Docker, npm, PyPI, NuGet, Maven, Helm, and Generic artifacts.',
     icon: Layers,
     category: 'management'
   },
   {
-    title: 'OCI & Registry Compliance',
-    description: 'Full Docker Registry v2 and npm registry compatibility guaranteed.',
+    title: 'Works With Your Clients',
+    description: 'docker, npm, pip, twine and dotnet talk to SecureStor directly, no plugins needed.',
     icon: Box,
     category: 'management'
   },
   {
     title: 'Erasure Coding',
-    description: 'Configurable redundancy schemes (8+4, 16+8) for extreme durability.',
+    description: 'Configurable Reed-Solomon schemes (e.g. 8+4, 16+8) spread across disks for durability.',
     icon: Database,
     category: 'management'
   },
@@ -63,19 +63,19 @@ export const FEATURES: Feature[] = [
   // Security
   {
     title: 'Automated Scanning',
-    description: 'Integrated detection using OWASP dep-scan, Blint, and Grype.',
+    description: 'Integrated detection using Grype, Trivy, OSV-Scanner and OWASP dep-scan.',
     icon: Search,
     category: 'security'
   },
   {
     title: 'Compliance Auditing',
-    description: 'Built-in policy enforcement, license checks, and comprehensive audit trails.',
+    description: 'A download gate for risky artifacts, license checks, and a tamper-evident audit log.',
     icon: FileCode,
     category: 'security'
   },
   {
-    title: 'Real-time Alerts',
-    description: 'Immediate notification triggers for critical vulnerabilities.',
+    title: 'Alerts',
+    description: 'Notifications when scans find critical vulnerabilities.',
     icon: Activity,
     category: 'security'
   },
@@ -83,19 +83,19 @@ export const FEATURES: Feature[] = [
   // Enterprise
   {
     title: 'SSO & RBAC',
-    description: 'Complete tenant isolation with OIDC/OAuth2 support via Keycloak.',
+    description: 'Separate tenants, roles and API keys, with OIDC sign-in through Keycloak, Okta, Entra ID and others.',
     icon: Key,
     category: 'enterprise'
   },
   {
-    title: 'Multi-Region Replication',
-    description: 'Active-active replication across regions with configurable sync.',
+    title: 'Storage Replication',
+    description: 'Copies of every artifact on additional storage nodes, local or S3.',
     icon: Globe,
     category: 'enterprise'
   },
   {
     title: 'Smart Caching',
-    description: 'Intelligent proxying for Docker Hub and npm with offline mode.',
+    description: 'Caches packages from public registries, and scans them before your builds get them.',
     icon: Zap,
     category: 'proxy'
   }

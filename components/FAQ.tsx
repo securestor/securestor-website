@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     question: "How does migration from JFrog Artifactory or Nexus work?",
-    answer: "The included securestor-migrate tool copies npm, PyPI, Docker, Maven and generic repositories from Artifactory or Nexus, verifying checksums and resuming where it left off, and every copied artifact is scanned on arrival. You can also put SecureStor's remote proxy in front of your existing registry, so artifacts move over as your builds pull them while both systems run side by side. On the Enterprise plan, we plan and run the migration with you."
+    answer: "The included securestor-migrate tool, currently in beta, copies npm, PyPI, Docker, Maven and generic repositories from Artifactory or Nexus, verifying checksums and resuming where it left off, and every copied artifact is scanned on arrival. Your existing registry is only read, so you can try it with a few packages and keep both systems running side by side until you're ready. On the Enterprise plan, we plan and run the migration with you."
   },
   {
     question: "Can I host SecureStor on my own infrastructure?",

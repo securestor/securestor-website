@@ -122,7 +122,7 @@ const MATRIX: { group: string; rows: [string, Cell, Cell, Cell][] }[] = [
     rows: [
       ['License', 'AGPL-3.0', 'Commercial', 'Commercial'],
       ['Support', 'GitHub', 'Email, next business day', 'Priority, agreed in contract'],
-      ['Migration from Artifactory / Nexus', 'Migration tool, self-serve', 'Migration tool, self-serve', 'Done with you'],
+      ['Migration from Artifactory / Nexus', 'Migration tool (beta), self-serve', 'Migration tool (beta), self-serve', 'Done with you'],
     ],
   },
 ];

@@ -30,11 +30,14 @@ const STORAGE_DATA = [
   { name: 'PyPI', value: 150, color: '#10b981' },
 ];
 
+// Used until the browser has measured the charts
+const CHART_SIZE = { width: 480, height: 150 };
+
 const DashboardPreview: React.FC = () => {
   return (
     <section id="security" className="py-24 bg-slate-900 relative overflow-hidden scroll-mt-20">
       {/* Decorative background */}
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-5"></div>
+      <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-5"></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -83,9 +86,10 @@ const DashboardPreview: React.FC = () => {
 
             <div className="space-y-8">
               {/* Chart 1: Vulnerabilities */}
-              <div className="h-48 w-full">
+              <div className="h-48 w-full flex flex-col">
                 <h4 className="text-xs font-semibold text-slate-400 mb-4 uppercase tracking-wider">Vulnerabilities Detected</h4>
-                <ResponsiveContainer width="100%" height="100%">
+                <div className="flex-1 min-h-0">
+                <ResponsiveContainer width="100%" height="100%" initialDimension={CHART_SIZE}>
                   <AreaChart data={VULN_DATA}>
                     <defs>
                       <linearGradient id="colorCritical" x1="0" y1="0" x2="0" y2="1">
@@ -108,12 +112,14 @@ const DashboardPreview: React.FC = () => {
                     <Area type="monotone" dataKey="high" stroke="#f59e0b" fillOpacity={1} fill="url(#colorHigh)" strokeWidth={2} />
                   </AreaChart>
                 </ResponsiveContainer>
+                </div>
               </div>
 
               {/* Chart 2: Storage */}
-              <div className="h-40 w-full">
+              <div className="h-40 w-full flex flex-col">
                 <h4 className="text-xs font-semibold text-slate-400 mb-4 uppercase tracking-wider">Storage Usage by Format (GB)</h4>
-                <ResponsiveContainer width="100%" height="100%">
+                <div className="flex-1 min-h-0">
+                <ResponsiveContainer width="100%" height="100%" initialDimension={CHART_SIZE}>
                   <BarChart data={STORAGE_DATA} layout="vertical">
                     <XAxis type="number" stroke="#64748b" hide />
                     <YAxis dataKey="name" type="category" stroke="#94a3b8" width={60} tick={{fontSize: 12}} axisLine={false} tickLine={false} />
@@ -125,6 +131,7 @@ const DashboardPreview: React.FC = () => {
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
+                </div>
               </div>
             </div>
           </div>

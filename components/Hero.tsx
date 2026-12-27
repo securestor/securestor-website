@@ -33,7 +33,7 @@ const Hero: React.FC = () => {
 
         <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 text-slate-500 text-sm font-medium">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Production Ready
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Public Beta
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Open Source

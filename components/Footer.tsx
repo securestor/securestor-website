@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Shield, Github, Linkedin, X } from 'lucide-react';
+import { Github, Linkedin, X } from 'lucide-react';
+import LogoMark from './LogoMark';
 import { LINKS } from '../constants';
 
 const Footer: React.FC = () => {
@@ -26,7 +27,7 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <Shield className="h-6 w-6 text-indigo-500" />
+              <LogoMark className="h-8 w-8" />
               <span className="font-bold text-xl text-white">SecureStor</span>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed">

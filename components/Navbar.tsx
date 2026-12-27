@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Shield } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import LogoMark from './LogoMark';
 import { NAV_ITEMS } from '../constants';
 
 const Navbar: React.FC = () => {
@@ -19,12 +20,8 @@ const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-2">
-            <div className="bg-indigo-600 p-1.5 rounded-lg">
-              <Shield className="h-6 w-6 text-white" />
-            </div>
-            <span className="font-bold text-xl tracking-tight text-white">
-              Secure<span className="text-indigo-400">Stor</span>
-            </span>
+            <LogoMark className="h-9 w-9" />
+            <span className="font-bold text-xl tracking-tight text-white">SecureStor</span>
           </div>
           
           <div className="hidden md:block">

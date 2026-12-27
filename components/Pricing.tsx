@@ -25,7 +25,7 @@ const TIERS: Tier[] = [
     tagline: 'Open source, self-hosted. Free forever.',
     price: { annual: '$0', monthly: '$0' },
     period: { annual: 'forever', monthly: 'forever' },
-    footnote: { annual: 'AGPL-3.0 licensed', monthly: 'AGPL-3.0 licensed' },
+    footnote: { annual: 'Apache-2.0 licensed', monthly: 'Apache-2.0 licensed' },
     features: [
       'Unlimited users and repositories',
       'Docker/OCI, npm, PyPI, NuGet, Maven, Helm, Generic',
@@ -51,7 +51,6 @@ const TIERS: Tier[] = [
     },
     features: [
       'Everything in Community, plus:',
-      'Commercial license for SecureStor instead of the AGPL',
       'SAML single sign-on',
       'Compliance policies with starter templates (CRA, NIS2, ISO 27001)',
       'Signed builds & security updates',
@@ -120,7 +119,7 @@ const MATRIX: { group: string; rows: [string, Cell, Cell, Cell][] }[] = [
   {
     group: 'Licensing & support',
     rows: [
-      ['License', 'AGPL-3.0', 'Commercial', 'Commercial'],
+      ['License', 'Apache-2.0', 'Apache-2.0 + commercial features', 'Apache-2.0 + commercial features'],
       ['Support', 'GitHub', 'Email, next business day', 'Priority, agreed in contract'],
       ['Migration from Artifactory / Nexus', 'Migration tool (beta), self-serve', 'Migration tool (beta), self-serve', 'Done with you'],
     ],
@@ -303,7 +302,7 @@ const Pricing: React.FC = () => {
 
         <p className="mt-10 text-center text-sm text-slate-500">
           Prices in USD, excluding VAT and sales tax. Community edition is licensed under{' '}
-          <a href={LINKS.license} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-300">AGPL-3.0</a>.
+          <a href={LINKS.license} target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-300">Apache-2.0</a>.
         </p>
       </div>
     </section>

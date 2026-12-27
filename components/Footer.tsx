@@ -51,7 +51,7 @@ const Footer: React.FC = () => {
               <li><a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">Documentation</a></li>
               <li><a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">Source code</a></li>
               <li><a href={LINKS.discussions} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">Community</a></li>
-              <li><a href={LINKS.license} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">License (AGPL-3.0)</a></li>
+              <li><a href={LINKS.license} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">License (Apache-2.0)</a></li>
             </ul>
           </div>
 
@@ -104,7 +104,7 @@ const Footer: React.FC = () => {
             <>
               <p><strong>1. Acceptance</strong><br/>By using SecureStor, you agree to these terms.</p>
               <p><strong>2. Usage</strong><br/>You may not use SecureStor to host illegal content or malware. We reserve the right to terminate accounts that violate this policy.</p>
-              <p><strong>3. Licensing</strong><br/>The Community edition is licensed under the GNU AGPL-3.0. Team and Enterprise subscriptions are governed by a separate commercial license agreement.</p>
+              <p><strong>3. Licensing</strong><br/>The Community edition is licensed under the Apache License 2.0. The additional features of the Team and Enterprise plans are governed by a separate commercial license agreement.</p>
               <p><strong>4. Liability</strong><br/>SecureStor is provided "as is". We are not liable for data loss, though we take every precaution to prevent it.</p>
             </>
           }

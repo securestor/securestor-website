@@ -4,19 +4,19 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 const FAQS = [
   {
     question: "Is SecureStor really free?",
-    answer: "Yes. The Community edition is open source under AGPL-3.0 and free forever, with unlimited users, all package formats, vulnerability scanning and SBOM generation. You can self-host it on Docker or Kubernetes today."
+    answer: "Yes. The Community edition is open source under the Apache License 2.0 and free forever, with unlimited users, all package formats, vulnerability scanning and SBOM generation. You can self-host it on Docker or Kubernetes today."
   },
   {
     question: "What do the paid plans add?",
-    answer: "Team adds a commercial license, SAML single sign-on, compliance policies with starter templates, and support. Enterprise adds SCIM, Cyber Resilience Act reports and technical files, evidence export, signed transfer bundles for air-gapped sites, replication to additional storage nodes and priority support with response times agreed in your contract. Blocking downloads with critical vulnerabilities is free in every edition."
+    answer: "Team adds SAML single sign-on, compliance policies with starter templates, and support. Enterprise adds SCIM, Cyber Resilience Act reports and technical files, evidence export, signed transfer bundles for air-gapped sites, replication to additional storage nodes and priority support with response times agreed in your contract. Blocking downloads with critical vulnerabilities is free in every edition."
   },
   {
     question: "Which parts are open source?",
-    answer: "The core is on GitHub under AGPL-3.0: all package formats, scanning, SBOMs, the download gate, tenants, OIDC sign-in and the audit log. It builds and runs on its own. The features that only Team and Enterprise have are developed separately under a commercial license. Moving to a paid plan keeps your database and artifacts, and if a plan ends, your data stays readable."
+    answer: "The core is on GitHub under the Apache License 2.0: all package formats, scanning, SBOMs, the download gate, tenants, OIDC sign-in and the audit log. It builds and runs on its own. The features that only Team and Enterprise have are developed separately under a commercial license. Moving to a paid plan keeps your database and artifacts, and if a plan ends, your data stays readable."
   },
   {
-    question: "Do I need a commercial license because of the AGPL?",
-    answer: "Using SecureStor internally does not require one. If you modify SecureStor and offer it to others over a network, the AGPL requires you to publish your changes. If your legal team can't accept that, the Team and Enterprise plans include a commercial license for SecureStor instead of the AGPL. Bundled third-party tools, such as scanners, keep their own open-source licenses."
+    question: "Can I use the open source core in my company?",
+    answer: "Yes, for free and without a paid plan. Under the Apache License 2.0 you may use and change it, also commercially, and you don't have to publish your changes. If you pass it on, keep the license and notices. You need a plan only for the Team and Enterprise features and for our support. Bundled third-party tools, such as scanners, keep their own open-source licenses."
   },
   {
     question: "Is there a free trial or discount?",

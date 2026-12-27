@@ -67,7 +67,7 @@ const DashboardPreview: React.FC = () => {
               </li>
               <li className="flex items-start gap-3">
                 <div className="bg-slate-800 p-2 rounded-lg mt-1">
-                   <Package className="h-5 w-5 text-indigo-500" />
+                   <Package className="h-5 w-5 text-blue-500" />
                 </div>
                 <div>
                   <h4 className="font-bold text-white">Supply Chain Visibility</h4>

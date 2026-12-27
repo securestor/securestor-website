@@ -63,7 +63,7 @@ const FAQ: React.FC = () => {
               >
                 <span className="font-semibold text-slate-200">{faq.question}</span>
                 {openIndex === index ? (
-                  <ChevronUp className="h-5 w-5 text-indigo-400" />
+                  <ChevronUp className="h-5 w-5 text-blue-400" />
                 ) : (
                   <ChevronDown className="h-5 w-5 text-slate-500" />
                 )}

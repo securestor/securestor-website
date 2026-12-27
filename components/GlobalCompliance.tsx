@@ -41,13 +41,13 @@ const GlobalCompliance: React.FC = () => {
     <section className="py-24 bg-slate-950 relative overflow-hidden">
       {/* Background world map hint */}
       <div className="absolute inset-0 opacity-5 pointer-events-none">
-         <Globe className="w-[800px] h-[800px] absolute -right-40 top-20 text-indigo-500" />
+         <Globe className="w-[800px] h-[800px] absolute -right-40 top-20 text-blue-500" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
           <div>
-            <h2 className="text-base font-semibold text-indigo-400 tracking-wide uppercase">Regulatory Compliance</h2>
+            <h2 className="text-base font-semibold text-blue-400 tracking-wide uppercase">Regulatory Compliance</h2>
             <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
               Don't let compliance slow you down
             </p>
@@ -64,7 +64,7 @@ const GlobalCompliance: React.FC = () => {
             </div>
           </div>
           <div className="bg-slate-900/50 rounded-2xl p-8 border border-slate-800 backdrop-blur-sm">
-             <h3 className="text-white font-bold mb-4 flex items-center gap-2"><Landmark className="h-5 w-5 text-indigo-400"/> Why this matters now</h3>
+             <h3 className="text-white font-bold mb-4 flex items-center gap-2"><Landmark className="h-5 w-5 text-blue-400"/> Why this matters now</h3>
              <p className="text-slate-400 mb-4">
                 Since 11 September 2026, the Cyber Resilience Act requires manufacturers to report actively exploited vulnerabilities and severe incidents. Its main requirements apply from 11 December 2027.
              </p>
@@ -74,12 +74,12 @@ const GlobalCompliance: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {REGIONS.map((item, index) => (
-            <div key={index} className={`bg-slate-900 rounded-xl p-6 border ${item.color} hover:border-indigo-500/50 transition-all duration-300 group`}>
+            <div key={index} className={`bg-slate-900 rounded-xl p-6 border ${item.color} hover:border-blue-500/50 transition-all duration-300 group`}>
               <div className="flex items-start justify-between mb-4">
                  <div>
                     <span className="text-3xl mb-2 block">{item.flag}</span>
                     <h3 className="text-xl font-bold text-white">{item.title}</h3>
-                    <p className="text-xs text-indigo-400 uppercase tracking-widest font-bold mt-1">{item.region}</p>
+                    <p className="text-xs text-blue-400 uppercase tracking-widest font-bold mt-1">{item.region}</p>
                  </div>
               </div>
               <p className="text-slate-400 text-sm mb-4 min-h-[40px]">{item.description}</p>

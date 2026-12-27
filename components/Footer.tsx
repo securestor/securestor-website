@@ -38,29 +38,29 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="text-white font-semibold mb-4">Product</h4>
             <ul className="space-y-2 text-sm text-slate-500">
-              <li><a href="#features" className="hover:text-indigo-400 transition-colors">Features</a></li>
-              <li><a href="#enterprise" className="hover:text-indigo-400 transition-colors">Enterprise</a></li>
-              <li><a href="#pricing" className="hover:text-indigo-400 transition-colors">Pricing</a></li>
-              <li><a href={LINKS.releases} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">Changelog</a></li>
+              <li><a href="#features" className="hover:text-blue-400 transition-colors">Features</a></li>
+              <li><a href="#enterprise" className="hover:text-blue-400 transition-colors">Enterprise</a></li>
+              <li><a href="#pricing" className="hover:text-blue-400 transition-colors">Pricing</a></li>
+              <li><a href={LINKS.releases} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">Changelog</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-white font-semibold mb-4">Resources</h4>
             <ul className="space-y-2 text-sm text-slate-500">
-              <li><a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">Documentation</a></li>
-              <li><a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">Source code</a></li>
-              <li><a href={LINKS.discussions} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">Community</a></li>
-              <li><a href={LINKS.license} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">License (AGPL-3.0)</a></li>
+              <li><a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">Documentation</a></li>
+              <li><a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">Source code</a></li>
+              <li><a href={LINKS.discussions} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">Community</a></li>
+              <li><a href={LINKS.license} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">License (AGPL-3.0)</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-white font-semibold mb-4">Company</h4>
             <ul className="space-y-2 text-sm text-slate-500">
-              <li><button onClick={() => setShowTerms(true)} className="hover:text-indigo-400 transition-colors">Terms of Service</button></li>
-              <li><button onClick={() => setShowPrivacy(true)} className="hover:text-indigo-400 transition-colors">Privacy Policy</button></li>
-              <li><a href="#contact" className="hover:text-indigo-400 transition-colors">Contact</a></li>
+              <li><button onClick={() => setShowTerms(true)} className="hover:text-blue-400 transition-colors">Terms of Service</button></li>
+              <li><button onClick={() => setShowPrivacy(true)} className="hover:text-blue-400 transition-colors">Privacy Policy</button></li>
+              <li><a href="#contact" className="hover:text-blue-400 transition-colors">Contact</a></li>
               <li className="flex gap-4 mt-4">
                 <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <Github className="h-5 w-5 hover:text-white transition-colors cursor-pointer" />

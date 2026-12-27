@@ -16,7 +16,7 @@ const Comparison: React.FC = () => (
   <section className="py-24 bg-slate-900 border-t border-slate-800">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
-        <h2 className="text-base font-semibold text-indigo-400 tracking-wide uppercase">Why SecureStor</h2>
+        <h2 className="text-base font-semibold text-blue-400 tracking-wide uppercase">Why SecureStor</h2>
         <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
           Security is not an add-on
         </p>
@@ -28,7 +28,7 @@ const Comparison: React.FC = () => (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {INCLUDED.map((item) => (
           <div key={item.title} className="bg-slate-950 border border-slate-800 rounded-xl p-6">
-            <item.icon className="h-6 w-6 text-indigo-400 mb-4" aria-hidden="true" />
+            <item.icon className="h-6 w-6 text-blue-400 mb-4" aria-hidden="true" />
             <h3 className="text-white font-semibold">{item.title}</h3>
             <p className="mt-2 text-sm text-slate-400">{item.text}</p>
           </div>

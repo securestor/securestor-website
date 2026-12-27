@@ -7,7 +7,7 @@ export default {
         primary: '#0f172a',
         secondary: '#1e293b',
         accent: '#38bdf8',
-        brand: '#4f46e5',
+        brand: '#2563eb',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],

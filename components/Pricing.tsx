@@ -158,7 +158,7 @@ const Pricing: React.FC = () => {
     <section id="pricing" className="py-24 bg-slate-900 scroll-mt-20 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-base font-semibold text-indigo-400 tracking-wide uppercase">Pricing</h2>
+          <h2 className="text-base font-semibold text-blue-400 tracking-wide uppercase">Pricing</h2>
           <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
             Free to self-host. Paid when you need more.
           </p>
@@ -178,12 +178,12 @@ const Pricing: React.FC = () => {
                 aria-checked={billing === b}
                 onClick={() => setBilling(b)}
                 className={`px-5 py-2 rounded-full text-sm font-medium transition-colors ${
-                  billing === b ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                  billing === b ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {b === 'annual' ? 'Annual' : 'Monthly'}
                 {b === 'annual' && (
-                  <span className={`ml-2 text-xs ${billing === b ? 'text-indigo-200' : 'text-emerald-400'}`}>2 months free</span>
+                  <span className={`ml-2 text-xs ${billing === b ? 'text-blue-200' : 'text-emerald-400'}`}>2 months free</span>
                 )}
               </button>
             ))}
@@ -197,12 +197,12 @@ const Pricing: React.FC = () => {
               key={tier.id}
               className={`relative flex flex-col rounded-2xl border p-8 ${
                 tier.highlighted
-                  ? 'border-indigo-500 bg-slate-800 shadow-2xl shadow-indigo-500/20 lg:-my-4 lg:py-12'
+                  ? 'border-blue-500 bg-slate-800 shadow-2xl shadow-blue-500/20 lg:-my-4 lg:py-12'
                   : 'border-slate-800 bg-slate-950/60'
               }`}
             >
               {tier.badge && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full">
                   {tier.badge}
                 </div>
               )}
@@ -224,7 +224,7 @@ const Pricing: React.FC = () => {
                 onClick={() => !tier.cta.external && selectPlan(tier.name)}
                 className={`mt-6 w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold transition-colors text-sm ${
                   tier.highlighted
-                    ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                    ? 'bg-blue-600 hover:bg-blue-500 text-white'
                     : 'bg-slate-700 hover:bg-slate-600 text-white'
                 }`}
               >
@@ -237,7 +237,7 @@ const Pricing: React.FC = () => {
                   const isHeader = feature.endsWith('plus:');
                   return (
                     <li key={feature} className="flex items-start">
-                      {!isHeader && <Check className="h-4 w-4 mt-0.5 flex-shrink-0 text-indigo-400" />}
+                      {!isHeader && <Check className="h-4 w-4 mt-0.5 flex-shrink-0 text-blue-400" />}
                       <p className={`text-sm ${isHeader ? 'font-semibold text-white' : 'ml-3 text-slate-300'}`}>
                         {feature}
                       </p>
@@ -258,7 +258,7 @@ const Pricing: React.FC = () => {
                 <tr>
                   <th scope="col" className="py-4 px-6 text-sm font-semibold text-slate-400 w-2/5">Feature</th>
                   {TIERS.map((t) => (
-                    <th key={t.id} scope="col" className={`py-4 px-6 text-sm font-bold text-center ${t.highlighted ? 'text-indigo-400' : 'text-white'}`}>
+                    <th key={t.id} scope="col" className={`py-4 px-6 text-sm font-bold text-center ${t.highlighted ? 'text-blue-400' : 'text-white'}`}>
                       {t.name}
                     </th>
                   ))}
@@ -268,7 +268,7 @@ const Pricing: React.FC = () => {
                 {MATRIX.map((section) => (
                   <React.Fragment key={section.group}>
                     <tr className="bg-slate-900">
-                      <th colSpan={4} scope="colgroup" className="py-3 px-6 text-xs font-bold uppercase tracking-wider text-indigo-400">
+                      <th colSpan={4} scope="colgroup" className="py-3 px-6 text-xs font-bold uppercase tracking-wider text-blue-400">
                         {section.group}
                       </th>
                     </tr>
@@ -276,7 +276,7 @@ const Pricing: React.FC = () => {
                       <tr key={label} className="border-t border-slate-800 bg-slate-950/40">
                         <th scope="row" className="py-3 px-6 text-sm font-normal text-slate-300">{label}</th>
                         {cells.map((c, i) => (
-                          <td key={i} className={`py-3 px-6 text-center ${i === 1 ? 'bg-indigo-900/10' : ''}`}>{renderCell(c)}</td>
+                          <td key={i} className={`py-3 px-6 text-center ${i === 1 ? 'bg-blue-900/10' : ''}`}>{renderCell(c)}</td>
                         ))}
                       </tr>
                     ))}
@@ -291,10 +291,10 @@ const Pricing: React.FC = () => {
         <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
           {PROGRAMS.map((p) => (
             <div key={p.title} className="bg-slate-950 border border-slate-800 rounded-xl p-6">
-              <p.icon className="h-6 w-6 text-indigo-400 mb-3" />
+              <p.icon className="h-6 w-6 text-blue-400 mb-3" />
               <h4 className="text-white font-semibold">{p.title}</h4>
               <p className="mt-1 text-sm text-slate-400">{p.text}</p>
-              <a href="#contact" onClick={() => selectPlan(`Program: ${p.title}`)} className="mt-3 inline-block text-sm text-indigo-400 hover:text-indigo-300">
+              <a href="#contact" onClick={() => selectPlan(`Program: ${p.title}`)} className="mt-3 inline-block text-sm text-blue-400 hover:text-blue-300">
                 Apply →
               </a>
             </div>

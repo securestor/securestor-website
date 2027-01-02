@@ -28,6 +28,7 @@ export const LINKS = {
   docs: 'https://github.com/securestor/securestor#readme',
   craGuide: 'https://github.com/securestor/securestor/blob/main/docs/CRA_PRODUCTS_AND_TECHNICAL_FILE.md',
   releases: 'https://github.com/securestor/securestor/releases',
+  installScript: 'https://github.com/securestor/securestor/blob/main/scripts/install.sh',
   discussions: 'https://github.com/securestor/securestor/discussions',
   license: 'https://github.com/securestor/securestor/blob/main/LICENSE',
   salesEmail: 'sales@securestor.io',

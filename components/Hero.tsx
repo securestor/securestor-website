@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import InstallCommand from './InstallCommand';
 
 const Hero: React.FC = () => {
   return (
@@ -30,6 +31,8 @@ const Hero: React.FC = () => {
             See How It Helps
           </a>
         </div>
+
+        <InstallCommand />
 
         <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 text-slate-500 text-sm font-medium">
           <div className="flex items-center gap-2">

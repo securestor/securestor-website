@@ -1,6 +1,7 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import CyberResilienceAct from './components/CyberResilienceAct';
 import SupportStrip from './components/SupportStrip';
 import Features from './components/Features';
 import DashboardPreview from './components/DashboardPreview';
@@ -19,6 +20,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <CyberResilienceAct />
         <SupportStrip />
         <Features />
         <DashboardPreview />

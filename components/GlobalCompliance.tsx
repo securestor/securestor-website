@@ -1,5 +1,5 @@
 import React from 'react';
-import { Globe, ShieldAlert, FileCheck, Landmark } from 'lucide-react';
+import { Globe } from 'lucide-react';
 
 const REGIONS = [
   {
@@ -9,14 +9,6 @@ const REGIONS = [
     description: 'Made software supply-chain security and SBOMs (Software Bill of Materials) a topic in federal purchasing. Agencies can ask their suppliers for them.',
     solution: 'SecureStor generates a CycloneDX SBOM when it scans an image or package, ready to hand over.',
     color: 'border-blue-500/30'
-  },
-  {
-    region: 'European Union',
-    flag: '🇪🇺',
-    title: 'Cyber Resilience Act (CRA)',
-    description: 'Requires manufacturers to ensure cybersecurity for the entire lifecycle of products with digital elements.',
-    solution: 'Automated scanning finds known vulnerabilities, and the download gate can block artifacts with critical CVEs.',
-    color: 'border-yellow-500/30'
   },
   {
     region: 'India',
@@ -45,34 +37,17 @@ const GlobalCompliance: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
-          <div>
-            <h2 className="text-base font-semibold text-blue-400 tracking-wide uppercase">Regulatory Compliance</h2>
-            <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
-              Don't let compliance slow you down
-            </p>
-            <p className="mt-4 text-xl text-slate-400">
-              Cybersecurity regulations are tightening globally. Whether it's the <strong>US Executive Order</strong> or the <strong>EU Cyber Resilience Act</strong>, you need to know what is in your software and be able to show it.
-            </p>
-            <div className="mt-8 flex gap-4">
-              <div className="flex items-center gap-2 text-slate-300 text-sm font-medium bg-slate-900 px-4 py-2 rounded-full border border-slate-800">
-                <ShieldAlert className="h-4 w-4 text-red-400" /> Know Your Risks
-              </div>
-              <div className="flex items-center gap-2 text-slate-300 text-sm font-medium bg-slate-900 px-4 py-2 rounded-full border border-slate-800">
-                <FileCheck className="h-4 w-4 text-emerald-400" /> Reports Prepared
-              </div>
-            </div>
-          </div>
-          <div className="bg-slate-900/50 rounded-2xl p-8 border border-slate-800 backdrop-blur-sm">
-             <h3 className="text-white font-bold mb-4 flex items-center gap-2"><Landmark className="h-5 w-5 text-blue-400"/> Why this matters now</h3>
-             <p className="text-slate-400 mb-4">
-                Since 11 September 2026, the Cyber Resilience Act requires manufacturers to report actively exploited vulnerabilities and severe incidents. Its main requirements apply from 11 December 2027.
-             </p>
-             <cite className="text-slate-500 not-italic block text-right">Regulation (EU) 2024/2847, Article 71</cite>
-          </div>
+        <div className="text-center mb-16">
+          <h2 className="text-base font-semibold text-blue-400 tracking-wide uppercase">Other Regulations</h2>
+          <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+            The same evidence, also outside the EU
+          </p>
+          <p className="mt-4 max-w-2xl text-xl text-slate-400 mx-auto">
+            Other rules and audits also ask what is in your software, and whether you can show it.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {REGIONS.map((item, index) => (
             <div key={index} className={`bg-slate-900 rounded-xl p-6 border ${item.color} hover:border-blue-500/50 transition-all duration-300 group`}>
               <div className="flex items-start justify-between mb-4">

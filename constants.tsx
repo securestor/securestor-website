@@ -15,6 +15,7 @@ import {
 import { Feature, NavItem } from './types';
 
 export const NAV_ITEMS: NavItem[] = [
+  { label: 'CRA', href: '#cra' },
   { label: 'Features', href: '#features' },
   { label: 'Security', href: '#security' },
   { label: 'Enterprise', href: '#enterprise' },
@@ -25,6 +26,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const LINKS = {
   github: 'https://github.com/securestor/securestor',
   docs: 'https://github.com/securestor/securestor#readme',
+  craGuide: 'https://github.com/securestor/securestor/blob/main/docs/CRA_PRODUCTS_AND_TECHNICAL_FILE.md',
   releases: 'https://github.com/securestor/securestor/releases',
   discussions: 'https://github.com/securestor/securestor/discussions',
   license: 'https://github.com/securestor/securestor/blob/main/LICENSE',

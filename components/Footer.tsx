@@ -31,13 +31,14 @@ const Footer: React.FC = () => {
               <span className="font-bold text-xl text-white">SecureStor</span>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed">
-              The standard for secure artifact management. Built for teams that demand security, compliance, and speed.
+              The artifact repository that keeps the evidence for the EU Cyber Resilience Act.
             </p>
           </div>
           
           <div>
             <h4 className="text-white font-semibold mb-4">Product</h4>
             <ul className="space-y-2 text-sm text-slate-500">
+              <li><a href="#cra" className="hover:text-blue-400 transition-colors">Cyber Resilience Act</a></li>
               <li><a href="#features" className="hover:text-blue-400 transition-colors">Features</a></li>
               <li><a href="#enterprise" className="hover:text-blue-400 transition-colors">Enterprise</a></li>
               <li><a href="#pricing" className="hover:text-blue-400 transition-colors">Pricing</a></li>

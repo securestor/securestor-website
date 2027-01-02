@@ -3,6 +3,10 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const FAQS = [
   {
+    question: "Does SecureStor make my product CRA compliant?",
+    answer: "No tool can do that alone. SecureStor keeps the evidence for each release, warns you about exploited vulnerabilities and, on the Enterprise plan, prepares the reports, the technical file and security advisories. You still design the product securely, check the documents, send the reports and sign the declaration of conformity."
+  },
+  {
     question: "Is SecureStor really free?",
     answer: "Yes. The Community edition is open source under the Apache License 2.0 and free forever, with unlimited users, all package formats, vulnerability scanning and SBOM generation. You can self-host it on Docker or Kubernetes today."
   },

@@ -12,22 +12,22 @@ const Hero: React.FC = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         
         <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-8">
-          Secure Your <br/>
+          Get ready for the <br/>
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400">
-            Software Supply Chain
+            Cyber Resilience Act
           </span>
         </h1>
         
         <p className="mt-4 max-w-2xl mx-auto text-xl text-slate-400 mb-10">
-          The enterprise-grade artifact repository that combines high-performance storage with automated security scanning and compliance management.
+          SecureStor is the artifact repository for makers of software, firmware and connected devices. It scans what you ship, keeps the evidence the EU asks for, and warns you when attackers use a vulnerability in it.
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a href="https://github.com/securestor/securestor" target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-bold text-lg transition-all shadow-lg shadow-blue-500/20 flex items-center gap-2">
             Start Open Source <ArrowRight className="h-5 w-5" />
           </a>
-          <a href="#pricing" className="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold text-lg transition-all border border-slate-700">
-            Compare Plans
+          <a href="#cra" className="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold text-lg transition-all border border-slate-700">
+            See How It Helps
           </a>
         </div>
 
